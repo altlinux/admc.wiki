@@ -1,1 +1,1 @@
-Welcome to the adtool wiki!
+Welcome to the ADMC wiki!
