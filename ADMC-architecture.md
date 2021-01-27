@@ -1,0 +1,71 @@
+
+# Data on the server
+
+The main data that ADMC deals with is objects which are stored on the AD server.
+
+## Objects
+Objects are laid out in a tree with each object having a parent, except for the head object which represents the domain. Each object is uniquely identified by a "distinguished name" or "DN". DN's also acts as the full "address" of the object in the tree because they contain object's names and names of it's ancestors in order like this: "CN=Object,CN=Parent 1,CN=Parent 2...". Each object has "attributes" which provide information about the object. Objects also have a special attribute called "objectClass" - the class of the object.
+
+## Attributes
+Attributes have a name and value. Name is always a string, while value can be of different data types. Values are downloaded from the server as raw byte strings and then converted to appropriate data types. Attributes can have single values or multiple values(essentially lists). Note that multiple valued attributes are the *default*, while single valued attributes are an *exception* to the rule.
+
+## Configuration objects
+There are normal objects which represent users, groups, organizational units, containers and other. There are also special "data" objects called "schema" and "display specifiers". They aren't intended to be shown to the user but are used by the client to know how to deal with and display object data. You can see those objects if you turn on "Advanced mode" and "Dev mode" in view settings and preferences. These settings will make the "Configuration" object visible which will contain "Schema" and "DisplaySpecifiers" objects.
+
+### Schema
+This is the information about how different attributes and classes should be treated and displayed. Using this we can find out various properties of the attribute:
+* is it a string
+* is it a number
+* is it modifiable
+* does it have a max length
+* and others
+
+### Display Specifiers
+They contain various strings which are meant to be shown to the user instead of raw untranslated strings that name AD constructs. For example, if you've got the "telephoneNumber" attribute, there will be a display specifier which will contain "Telephone Number" string. There are display specifiers for most languages broken down into folders named by language codes windows uses. 409 is English and 419 is Russian. There are also display strings for class names, column names and others.
+
+# Data on client (ADMC)
+
+The client attempts to display server data and give user the ability to modify it, all while minimizing the amount of communication required between client and server.
+
+## App startup
+main.cpp setups the app, translation and main window. Then starts the app.
+The main window attempts to connect to the AD server by calling AdInterface::connect(). Note that AdInterface is a singleton that can be referenced as AdInterface::instance() or AD() (as a shortcut). AdInterface is used by pretty much the whole app to read and modify server state. After successful connection, main window creates main widgets: menubar, status log, status bar and console. This is done AFTER connection because display specifiers and schema are required for creation of some widgets. Once the app is running this is the normal course of operation. User interacts with widgets and dialogs and objects within them. Various menu's and dialogs are created and closed. All of these widgets read and modify server state using AdInterface.
+
+## AdInterface
+This is the *interface* between the app and the AD server. It's purpose is mainly to convert C-style data to Qt classes when talking to the server. It uses the LDAP library to communicate with the server. It provides ways to get object data from server and send modification requests to server.
+
+## AdConfig
+Created by AdInterface during connection. AdConfig acts as a storage for schema and display specifiers. It processes this data from it's originally hard to use state into more managable f-ns broken down by type and purpose. It loads that data once during connection and after that the app can use that data without having to get it from the server.
+
+## Data requests
+This is about how data gets from the server to the client and into various widgets. Most of the things is done with search() function. LDAP library has the search() function and AdInterface provides a wrapper over it. It does two things: provides a list of objects that match the given filter and also returns attributes of those objects. Which attributes are returned can be selected to reduce download size. So you use search to get objects that give a certain filter and also to get attributes of objects in general. So sometimes there's really no "search" because you already know the DN of the object but you still use search() function.
+
+## AdObject
+This is the result of data requests. They are returned from searches as Hashmaps mapped from DN's to AdObjects. AdObjects provide easy access to underlying attributes. AdObject stores attributes as raw bytes and it's getter functions convert those bytes into data types. Note that these should be temporary storage and transformed into other appropriate data structures. 
+
+## Data modifications
+There are two types of modifications: modifications of objects and modifications of attributes. Object modifications are creating/moving/deleting/renaming. Attribute modifications are creating/deleting/changing. LDAP library has a small number of functions that perform those operations. AdInterface wraps those functions and specializes them for ease of use. For example, the simplest function is attribute_replace_value(). attribute_replace_int() and user_set_pass() are wrappers over that.
+
+## Data in widgets
+Data from the server comes as AdObjects, widgets process that data into the form that they need and discard AdObjects. A lot of the widgets/dialogs are temporary and modal so they request data about objects once and then don't update it. Only the Console is permanent so it has to try to keep the state inside it up to date. Console should 100% sync with all modifications made by the app. It does NOT sync with modifications made by other clients connected to the same domain. For those cases there is "Refresh" object action. The syncing with app modifications is done through AdInterface signals which tell it when and how objects were modified. The usual pattern is that some dialog or widget modifies the object, AdInterface performs the operation and finally emits the signal. Console reacts to the signal and updates it's state.
+
+
+# Notable Widgets
+
+## Console
+Shows the tree of objects in the left pane called "Scope" and children of selected scope node in right pane called "Results". A standard Qt model called QStandardItemModel is used to store object data for display. Scope pane stores the tree of objects in one model. Results pane creates separate models for each scope node and loads children into it.
+
+## Status
+Singleton that routes success and error messages from the whole app into places where they are displayed to the user. Messages usually come from AdInterface as a result of operations, but also from some widgets and dialogs. They are then shown in status bar, status log and error log (opened if there were errors). Status bar shows the whole history of messages. Status log shows the most recent one. Error log shows all errors that happened while a group of operations was performed.
+
+## Details Dialog
+The main way to read and modify attributes of an object. Shows attributes laid out in "tabs". When "tabs" are referenced by anything, that's talking about tabs owned by Details Dialog. The tabs group different kinds of attributes together. User edits attributes and then the dialog applies changes when user clicks "Apply" or "Ok" buttons.
+
+## Attribute edits
+These are used by a lot of widgets, but mostly by Details Dialog. They usually show the name of the edited attribute to the left and the appropriate Qt widget that can edit that attribute. User inputs new value and edit applies changes when it's parent widget tells it to. Details Dialog has "Apply" and "Ok" button which applies all child edits. Other dialogs have similar buttons.
+
+## Attribute editors
+Used mostly in Attributes tab but in some other places as well. Unlike edits, these are not embedded in widgets but instead are dialogs. They also don't apply changes, but instead return new value to parent widget that create them. The parent then applies the changes (or doesn't).
+
+## Filter Widget
+The most complicated widget in the app. Allows user to enter an LDAP filter through a GUI. Designed to be easier to use than just plain text format that LDAP filters usually come in. Used in many places: find dialog, filter menu for console, queries (in the future) and select dialog (inside find dialog).
