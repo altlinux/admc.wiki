@@ -25,6 +25,10 @@ There's no good documentation for writing code that uses OpenLDAP. Or maybe I ju
 * Microsoft Docs: Message Syntax (preferences xml syntax) that https://docs.microsoft.com/en-us/openspecs/windows_protocols/ms-gppref/9ac442e7-eac8-4684-a63b-93a4fe97c144
 * Group Policy Tab Overview https://www.sciencedirect.com/topics/computer-science/group-policy-tab
 
+# Qt
+Note that the latest Qt version is 5.15 and that might come up in web searches over 5.12 version docs. So you gotta watch out for "This function was introduced in Qt >5.12".
+* Qt 5.12 documentation https://doc.qt.io/qt-5.12/reference-overview.html
+
 # GUI design
 * Interface Hall of Shame http://hallofshame.gp.co.at/shame.htm
 * Context Menu Interaction Design https://medium.com/@hagan.rivers/context-menu-ux-design-75e3093eb127
