@@ -53,7 +53,7 @@ Data from the server comes as AdObjects, widgets process that data into the form
 # Notable Widgets
 
 ## Console
-Shows the tree of objects in the left pane called "Scope" and children of selected scope node in right pane called "Results". A standard Qt model called QStandardItemModel is used to store object data for display. Scope pane stores the tree of objects in one model. Results pane creates separate models for each scope node and loads children into it.
+Shows the tree of objects in the left pane called "Scope" and children of selected scope node in right pane called "Results". A standard Qt model called QStandardItemModel is used to store object data for display. Scope pane stores the tree of objects in one model. Results pane creates separate models for each scope node and loads children into it. Since the total amount of objects in a domain can be very large (100,000), objects are loaded incrementally. Scope model loads children when a node is expanded and results models are loaded when they need to be shown (but are kept around after that).
 
 ## Status
 Singleton that routes success and error messages from the whole app into places where they are displayed to the user. Messages usually come from AdInterface as a result of operations, but also from some widgets and dialogs. They are then shown in status bar, status log and error log (opened if there were errors). Status bar shows the whole history of messages. Status log shows the most recent one. Error log shows all errors that happened while a group of operations was performed.
