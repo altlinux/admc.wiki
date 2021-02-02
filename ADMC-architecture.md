@@ -58,11 +58,11 @@ Shows the tree of objects in the left pane called "Scope" and children of select
 ## Status
 Singleton that routes success and error messages from the whole app into places where they are displayed to the user. Messages usually come from AdInterface as a result of operations, but also from some widgets and dialogs. They are then shown in status bar, status log and error log (opened if there were errors). Status bar shows the whole history of messages. Status log shows the most recent one. Error log shows all errors that happened while a group of operations was performed.
 
-## Details Dialog
-The main way to read and modify attributes of an object. Shows attributes laid out in "tabs". When "tabs" are referenced by anything, that's talking about tabs owned by Details Dialog. The tabs group different kinds of attributes together. User edits attributes and then the dialog applies changes when user clicks "Apply" or "Ok" buttons.
+## Properties Dialog
+The main way to read and modify attributes of an object. Shows attributes laid out in "tabs". When "tabs" are referenced by anything, that's talking about tabs owned by Properties Dialog. The tabs group different kinds of attributes together. User edits attributes and then the dialog applies changes when user clicks "Apply" or "Ok" buttons.
 
 ## Attribute edits
-These are used by a lot of widgets, but mostly by Details Dialog. They usually show the name of the edited attribute to the left and the appropriate Qt widget that can edit that attribute. User inputs new value and edit applies changes when it's parent widget tells it to. Details Dialog has "Apply" and "Ok" button which applies all child edits. Other dialogs have similar buttons.
+These are used by a lot of widgets, but mostly by Properties Dialog. They usually show the name of the edited attribute to the left and the appropriate Qt widget that can edit that attribute. User inputs new value and edit applies changes when it's parent widget tells it to. Properties Dialog has "Apply" and "Ok" button which applies all child edits. Other dialogs have similar buttons.
 
 ## Attribute editors
 Used mostly in Attributes tab but in some other places as well. Unlike edits, these are not embedded in widgets but instead are dialogs. They also don't apply changes, but instead return new value to parent widget that create them. The parent then applies the changes (or doesn't).
