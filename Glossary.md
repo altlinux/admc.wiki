@@ -16,4 +16,4 @@
 
 **Attribute Editor**: dialogs that edit an attribute. Can be opened from Attributes Tab.
 
-**Filter**: a string used in LDAP searches which contains certain conditions about object attributes. There's 
+**Filter**: a string used in LDAP searches which contains certain conditions about object attributes.
