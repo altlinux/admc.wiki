@@ -11,3 +11,9 @@
 **Properties**: dialog that displays info about the object. Can be opened by selecting an object and clicking on "Action" menu in menubar. Can also be opened by right clicking on object.
 
 **Properties Tab**: tabs which are part of the Properties dialog. They are often just called "tabs".
+
+**Attribute Edit**: widgets that represent edit fields for attributes. They are embedded into Properties dialog and many other widgets.
+
+**Attribute Editor**: dialogs that edit an attribute. Can be opened from Attributes Tab.
+
+**Filter**: a string used in LDAP searches which contains certain conditions about object attributes. There's 
