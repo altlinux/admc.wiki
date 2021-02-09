@@ -14,6 +14,7 @@ Keyboard navigation through item view:
 Keyboard navigation through exclusive buttons/checkboxes:
 * UP/DOWN - go up or down the group of exclusive buttons. Movement doesn't wrap at either ends.
 * LEFT/RIGHT - if your elements are laid out horizontally.
+* You can't toggle buttons/checks. Navigating from one element to another toggles the destination.
 * Note that exclusive buttons have to be setup in a very specific way for keyboard navigation to work. They have to be inside the same parent, need to call setAutoExclusive(true) on all of them AND they have to be added to a QButtonGroup. Just adding to QButtonGroup and calling setExclusive() stops keyboard navigation from working.
 
 `QApplication::setActiveWindow(widget)` - Use to switch to a new widget. Sometimes Qt switches by default and sometimes it doesn't so always do it manually just in case.
