@@ -1,8 +1,17 @@
 Tests create an object called "test-arena". Everything that happens inside the test must happen in this object.
 
-`QApplication::setActiveWindow(widget)` - Use to switch to a new widget. Sometimes Qt switches by default and sometimes it doesn't so always do it manually just in case.
+Keyboard navigation through widgets:
+* TAB - next widget
+* BACKSPACE - previous widget
+* ENTER - press the auto button of current widget. For dialogs it's usually the OK button.
+* SPACE - interact with currently focused widget. Button = press. Checkbox = toggle. Combobox = expand. Etc.
+* ESCAPE - close current widget.
 
-Press SPACE instead of ENTER to click on current button. For example, if you've got a dialog with OK and cancel buttons plus some buttons inside it, you can't press inside buttons with ENTER because ENTER always presses OK button.
+Keyboard navigation through item view:
+* DOWN - navigate below current item. When reached last item in view, this does NOT wrap back to top.
+* RIGHT - expand current item and start navigating through it's children
+
+`QApplication::setActiveWindow(widget)` - Use to switch to a new widget. Sometimes Qt switches by default and sometimes it doesn't so always do it manually just in case.
 
 `wait_for_widget_exposed()` - this must be called after a new widget becomes active, for example after a dialog is opened. If you don't call this, then code afterwards may perform keyboard clicks or other actions before the widget gets focus.
 
