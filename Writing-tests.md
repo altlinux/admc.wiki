@@ -2,7 +2,7 @@ Tests create an object called "test-arena". Everything that happens inside the t
 
 Keyboard navigation through widgets:
 * TAB - next widget
-* BACKSPACE - previous widget
+* SHIFT+TAB - previous widget
 * ENTER - press the auto button of current widget. For dialogs it's usually the OK button.
 * SPACE - interact with currently focused widget. Button = press. Checkbox = toggle. Combobox = expand. Etc.
 * ESCAPE - close current widget.
