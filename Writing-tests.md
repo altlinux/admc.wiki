@@ -35,4 +35,4 @@ Using UI text in tests - you might need to reference UI text in tests, for examp
 
 `QVERIFY(QTest::qWaitForWindowExposed(find_dialog, 1000));` - this must be called after a new widget becomes active, for example after a dialog is opened. If you don't call this, then code afterwards may perform keyboard clicks or other actions before the widget gets focus.
 
-`QVERIFY()` - this works weirdly because it is supposed to end the test if it fails to verify, but it only does this if it is called within the scope of the test. If it's called by another function (called within the test), then test will continue (but will still fail).
+`QVERIFY()` - this works weirdly because it is supposed to end the test if it fails to verify, but it only does this if it is called within the scope of the test. Therefore, you shouldn't call QVERIFY(), QVERIFY2() OR QCOMPARE() in local functions or other member functions, only in the main test function.
