@@ -33,4 +33,4 @@ Using UI text in tests - you might need to reference UI text in tests, for examp
 
 # Misc
 
-`wait_for_widget_exposed()` - this must be called after a new widget becomes active, for example after a dialog is opened. If you don't call this, then code afterwards may perform keyboard clicks or other actions before the widget gets focus.
+`QVERIFY(QTest::qWaitForWindowExposed(find_dialog, 1000));` - this must be called after a new widget becomes active, for example after a dialog is opened. If you don't call this, then code afterwards may perform keyboard clicks or other actions before the widget gets focus.
