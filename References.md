@@ -29,6 +29,7 @@ There's no good documentation for writing code that uses OpenLDAP. Or maybe I ju
 Note that the latest Qt version is 5.15 and that might come up in web searches over 5.12 version docs. So you gotta watch out for "This function was introduced in Qt >5.12".
 * Qt 5.12 documentation https://doc.qt.io/qt-5.12/reference-overview.html
 * C++ unit testing with Qt Test http://blog.davidecoppola.com/2017/11/cpp-unit-testing-with-qt-test-introduction/
+* How to implement help for a Qt application using QHelpEngine https://www.walletfox.com/course/qhelpengineexample.php
 
 # GUI design
 * Interface Hall of Shame http://hallofshame.gp.co.at/shame.htm
