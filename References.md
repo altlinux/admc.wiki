@@ -30,6 +30,7 @@ Note that the latest Qt version is 5.15 and that might come up in web searches o
 * Qt 5.12 documentation https://doc.qt.io/qt-5.12/reference-overview.html
 * C++ unit testing with Qt Test http://blog.davidecoppola.com/2017/11/cpp-unit-testing-with-qt-test-introduction/
 * How to implement help for a Qt application using QHelpEngine https://www.walletfox.com/course/qhelpengineexample.php
+* Using a Qt Help file in an installed app (only thing I've found online that explains this) https://stackoverflow.com/questions/32748558/using-a-qt-help-file-in-an-installed-app
 
 # GUI design
 * Interface Hall of Shame http://hallofshame.gp.co.at/shame.htm
