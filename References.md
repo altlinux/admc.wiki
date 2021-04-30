@@ -20,6 +20,7 @@ There's no good documentation for writing code that uses OpenLDAP. Or maybe I ju
 * AD Attributes List (broken down by tab) https://docs.secureauth.com/display/KBA/Active+Directory+Attributes+List
 * What are Linked Attributes? https://blog.kloud.com.au/2016/09/26/active-directory-what-are-linked-attributes/
 * Security Descriptor breakdown https://www.itinsights.org/Process-low-level-NtSecurityDescriptor/
+* More on Security Descriptors http://www.selfadsi.org/deep-inside/ad-security-descriptors.htm
 
 # Group Policies
 * Microsoft Docs: Group Policy Overview https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/hh831791(v=ws.11)
