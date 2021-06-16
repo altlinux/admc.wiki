@@ -25,11 +25,11 @@ The suite also has a parent widget which should be the parent of all widgets cre
 
 # Finding widgets
 
-While testing you might need to find a particular widget to interact with it. One option is to tab a certain amount of times to it but you can also do it like this:
+Note that simulating input events is the easiest way to write tests and good for prototyping BUT it is not robust. When the tested code changes locations of widgets or rearranges things even slightly the test will break and you will have to update it. For this reason, try to avoid simulated input events in final versions of tests by using functions such as click() and setText() directly on widgets. To use these functions you will need to find widgets.
 
-`widget->findChild<WidgetClass *>()` - to get children of some widget. For example when you've called some f-n that opens a dialog, but the f-n doesn't return pointer to dialog.
+`widget->findChild<WidgetClass *>()` - to get children of some widget. For example when you've called some f-n that opens a dialog, but the f-n doesn't return pointer to dialog. You can also use setObjectName() in the app code to give names to widgets for cases where there are multiple widget children of same type and you need to differentiate them. Then pass that name to findChild().
 
-Using UI text in tests - you might need to reference UI text in tests, for example to find a button in a dialog by it's label. You also don't want to duplicate UI text in your source or translation. In that case create a variable that stores that text and use it in both the test and the UI code. See this [PR](https://github.com/altlinux/admc/pull/146) for reference on how to do this. Remember to surround the translated variable with "tr()" call! Otherwise it won't translate.
+The alternative of creating a getter for a specific widget in the tested code is also available but the findChild() method should be preferred because it doesn't require modifying tested code just for tests.
 
 # Misc
 
