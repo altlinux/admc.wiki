@@ -41,6 +41,7 @@ Note that the latest Qt version is 5.15 and that might come up in web searches o
 * Context Menu Interaction Design https://medium.com/@hagan.rivers/context-menu-ux-design-75e3093eb127
 * UI Design for Rule Builders (relevant to filter widget) https://medium.com/@hagan.rivers/ui-design-for-rule-builders-e3f218461954
 * KDE Human Interface Guidelines https://hig.kde.org/index.html
+* Windows UI design guidelines https://docs.microsoft.com/en-us/windows/apps/design/
 
 # Unit Testing
 * Unit Tests HOWTO KDE Guidelines https://community.kde.org/Guidelines_and_HOWTOs/UnitTests
