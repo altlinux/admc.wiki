@@ -37,6 +37,8 @@ The alternative of creating a getter for a specific widget in the tested code is
 
 `QVERIFY()` - this works weirdly because it is supposed to end the test if it fails to verify, but it only does this if it is called within the scope of the test. Therefore, you shouldn't call QVERIFY(), QVERIFY2() OR QCOMPARE() in local functions or other member functions, only in the main test function.
 
+Inheritance doesn't work with tests. You can't make a base class with some test cases, have to do composition.
+
 # Dialogs and exec()
 
 Dialogs opened using exec() block the execution loop, which makes testing impossible (unless you go crazy and do testing through threads, don't). In general, the codebase should only use open() but if an exec() call snuck in somehow, you will need to first rework that code to use open() and then you'll be able to test it.
