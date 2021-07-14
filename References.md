@@ -37,11 +37,10 @@ Note that the latest Qt version is 5.15 and that might come up in web searches o
 * Using a Qt Help file in an installed app (only thing I've found online that explains this) https://stackoverflow.com/questions/32748558/using-a-qt-help-file-in-an-installed-app
 
 # GUI design
+* KDE Human Interface Guidelines https://hig.kde.org/index.html
 * Interface Hall of Shame http://hallofshame.gp.co.at/shame.htm
 * Context Menu Interaction Design https://medium.com/@hagan.rivers/context-menu-ux-design-75e3093eb127
 * UI Design for Rule Builders (relevant to filter widget) https://medium.com/@hagan.rivers/ui-design-for-rule-builders-e3f218461954
-* KDE Human Interface Guidelines https://hig.kde.org/index.html
-* Windows UI Design Guidelines https://docs.microsoft.com/en-us/windows/apps/design/ (the good parts are all the pages in the "Controls" section)
 
 # Unit Testing
 * Unit Tests HOWTO KDE Guidelines https://community.kde.org/Guidelines_and_HOWTOs/UnitTests
