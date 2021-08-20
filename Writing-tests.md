@@ -42,3 +42,7 @@ Inheritance doesn't work with tests. You can't make a base class with some test 
 # Dialogs and exec()
 
 Dialogs opened using exec() block the execution loop, which makes testing impossible (unless you go crazy and do testing through threads, don't). In general, the codebase should only use open() but if an exec() call snuck in somehow, you will need to first rework that code to use open() and then you'll be able to test it.
+
+# Possible bugs relating to nested AdInterface connections
+
+Most tests will inherit from ADMCTest, because it's convenient. That class also conveniently creates an ad connection for you which is alive for all of the tests in a series of tests. A problem with that is when inside tests you call some ADMC f-n or class member f-n that opens it's own connection. So far, that has been fine if all that happened was LDAP interactions, so nested AdInterface's are OK for that. BUT, I have encountered bad behaviour when using the SMB connection, like crashes, and unknown errors with no indications as to the real nature of the problem. In summary, nested AdInterface is bad if you are using SMB connection and may cause mysterious bugs.
