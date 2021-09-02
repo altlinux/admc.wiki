@@ -57,9 +57,9 @@ Shows the tree of objects in the left pane called "Scope" and children of select
 This class implements logic for each item type used in the console. It contains functions that will be called by the console when needed. It implements:
 * how child items are loaded
 * drag and drop logic
-* custom actions displayed in the action menu
-* which standard actions are visible
-* what happens when standard actions are activated (actions like delete, rename, etc)
+* standard actions (actions like delete, rename)
+* custom actions
+* other functionality
 
 In addition to logic, impl also implements now results is displayed for an item type. Note that results refers to how *children* of an item type are displayed, they don't necessarily have to be the same item type! There are 3 possible ways for results to work:
 * a tree view, showing a list with columns
