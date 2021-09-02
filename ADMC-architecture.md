@@ -51,7 +51,22 @@ Data from the server comes as AdObjects, widgets process that data into the form
 # Notable Widgets
 
 ## Console
-Shows the tree of objects in the left pane called "Scope" and children of selected scope node in right pane called "Results". A standard Qt model called QStandardItemModel is used to store object data for display. Scope pane displays the model as a tree with a single column. Results pane displays the children of the item that is currently selected in the scope pane. Results pane displays multiple columns of the model, which are customize-able. Since the total amount of objects in a domain can be very large (100,000), objects are loaded incrementally. Scope model loads children when a node is expanded and children are loaded in a separate thread in batches of 1000. Note that the Console itself doesn't implement "domain logic", which is the specifics about what kind of items it displays. The Console just operates on "items", without caring about whether they are objects, policies or whatever else. That logic is implemented outside of the Console.
+Shows the tree of objects in the left pane called "Scope" and children of selected scope node in right pane called "Results". A standard Qt model called QStandardItemModel is used to store object data for display. Scope pane displays the model as a tree with a single column. Results pane displays the children of the item that is currently selected in the scope pane. Results pane displays multiple columns of the model, which are customize-able. Since the total amount of objects in a domain can be very large (100,000), objects are loaded incrementally. Scope model loads children when a node is expanded and children are loaded in a separate thread in batches of 1000. Note that the Console itself doesn't implement "domain logic", which is the specifics about what kind of items it displays. The Console just operates on "items", without caring about whether they are objects, policies or whatever else. That logic is implemented outside of the Console in ConsoleImpl's.
+
+## ConsoleImpl
+This class implements logic for each item type used in the console. It contains functions that will be called by the console when needed. It implements:
+* how child items are loaded
+* drag and drop logic
+* custom actions displayed in the action menu
+* which standard actions are visible
+* what happens when standard actions are activated (actions like delete, rename, etc)
+
+In addition to logic, impl also implements now results is displayed for an item type. Note that results refers to how *children* of an item type are displayed, they don't necessarily have to be the same item type! There are 3 possible ways for results to work:
+* a tree view, showing a list with columns
+* a custom widget
+* a custom widget showing a tree view inside it
+
+Impl also defines the labels on columns for it's results and which columns are shown by default.
 
 ## Status
 Singleton that routes success and error messages from the whole app into places where they are displayed to the user. Messages usually come from AdInterface as a result of operations, but also from some widgets and dialogs. They are then shown in status bar, status log and error log (opened if there were errors). Status bar shows the whole history of messages. Status log shows the most recent one. Error log shows all errors that happened while a group of operations was performed.
