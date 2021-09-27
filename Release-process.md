@@ -11,10 +11,11 @@ This is an instruction on how to release ADMC on ALT Linux. This process is most
 For the next steps, you will need to have access to git.alt. See altlinux wiki for info on how to get it.
 1. Setup your own repo clone by running `ssh git.alt clone git://git.altlinux.org/gears/a/admc.git admc`.
 2. If you already have a repo clone, make sure it is up to date by pulling from the gears repo.
-3. Pull sisyphus branch from your clone.
-4. Merge the release branch into sisyphus branch.
-5. Tag head of the sisyphus branch by running `gear-create-tag`.
-6. Push sisyphus branch and the tag back to git.alt.
+3. Add git.alt remote locally: `git remote add alt git.alt:packages/admc`. Note that normal "git://" style url won't work.
+4. Pull sisyphus branch from your clone.
+5. Merge the release branch into sisyphus branch.
+6. Tag head of the sisyphus branch by running `gear-create-tag`.
+7. Push sisyphus branch and the tag back to git.alt.
 
 # Test the release yourself
 Depending on the volume of changes or your laziness you may skip some of this.
