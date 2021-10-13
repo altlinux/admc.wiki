@@ -1,7 +1,13 @@
-To translate you first have to create source files for translations, called ".ts" files. To do that run `make admc_ts` and `make adldap_ts`.
+Translation involves editing the translation source files, called ".ts" files.
 
-Then run Qt Linguist and open admc_ru/en.ts and adldap_ru/en.ts.
+If you're doing this for the first time, you'll need to setup your environment:
+1. Download the admc repository
+2. Install all "BuildRequires" packages listed in `.gear/admc.spec`
+3. Navigate to the admc directory via the command line
+4. Run `mkdir build` + `cd build` + `cmake ..`
 
-Edit translations and save.
+Once you have setup the environment, you need to run `make admc_ts` and `make adldap_ts` to generate or update .ts files. See output of these commands for the location of files, which you can now open in the Qt Linguist program to edit.
 
-Try to avoid polluting commit history with translation commits. Separate translation commits from normal source change commits and group translation commits together into few big commits.
+Once you're done editing, save and commit changes to translation.
+
+Try to avoid polluting commit history with translation commits. Separate translation changes from normal source changes and group translation changes together into one big commit.
