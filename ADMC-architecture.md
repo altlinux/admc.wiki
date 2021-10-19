@@ -61,7 +61,7 @@ This class implements logic for each item type used in the console. It contains 
 * custom actions
 * other functionality
 
-In addition to logic, impl also implements now results is displayed for an item type. Note that results refers to how *children* of an item type are displayed, they don't necessarily have to be the same item type! There are 3 possible ways for results to work:
+In addition to logic, impl also implements how results is displayed for an item type. Note that results refers to how *children* of an item type are displayed, they don't necessarily have to be the same item type! There are 3 possible ways for results to work:
 * a tree view, showing a list with columns
 * a custom widget
 * a custom widget showing a tree view inside it
