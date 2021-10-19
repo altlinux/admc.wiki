@@ -75,12 +75,12 @@ Singleton that routes success and error messages from the whole app into places 
 The main way to read and modify attributes of an object. Shows attributes laid out in "tabs". Different kinds of attributes are grouped together in each tab. User edits attributes and then the dialog applies changes when user clicks "Apply" or "OK" buttons.
 
 ## Attribute edits
-These are used by a lot of widgets, for example by the Properties Dialog. Attribute edits are not widgets on their own, instead they wrap existing qt widgets. Then they handle things like:
+These are the primary components for dialogs that display or modify object properties. For example, each tab in the Properties Dialog is a collection of different attribute edits. Attribute edits are not widgets on their own, instead they wrap existing qt widgets. Then they handle things like:
 * loading data into wrapped widget from an AD object
 * verifying input
 * applying changes back to AD object
 
-The simplest example of an attribute edit is a string edit which wraps QLineEdit and then loads some string attribute. Other attribute edits may use more elaborate qt widgets or combinations of widgets. Properties Dialog uses "Apply" and "OK" button to apply all child attribute edits within it. Other dialogs have similar buttons.
+The simplest example of an attribute edit is a string edit which wraps QLineEdit and then loads some string attribute. Other attribute edits may use more elaborate qt widgets or combinations of widgets. Parent widgets that contain attribute edits then load/apply/reset all of the edits together. Loading typically happens when widget is shown, apply on "OK" or "Apply" button press and reset on "Reset" button press.
 
 ## Attribute editors
 Used mostly in Attributes tab but in some other places as well. Unlike edits, these are not embedded in widgets but instead are dialogs. They also don't apply changes, but instead return new value to parent widget that create them. The parent then applies the changes, if needed.
