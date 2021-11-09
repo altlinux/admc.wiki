@@ -82,8 +82,8 @@ These are the primary components for dialogs that display or modify object prope
 
 The simplest example of an attribute edit is a string edit which wraps QLineEdit and then loads some string attribute. Other attribute edits may use more elaborate qt widgets or combinations of widgets. Parent widgets that contain attribute edits then load/apply/reset all of the edits together. Loading typically happens when widget is shown, apply on "OK" or "Apply" button press and reset on "Reset" button press.
 
-## Attribute editors
-Used mostly in Attributes tab but in some other places as well. Unlike attribute edits, which wrap widgets embedded in dialogs, attribute editors are their own dialogs which contain widget(s). They also don't apply changes, but instead return new value to parent widget that created them. The parent then applies the changes, if needed.
+## Attribute dialogs
+Used mostly in Attributes tab. Unlike attribute edits, which wrap widgets embedded in dialogs, attribute dialogs and create their subwidgets. They also don't apply changes, but instead return new values to the parent that created them. The parent then applies the changes, if needed.
 
 ## Filter Widget
 Allows user to enter an LDAP filter through a GUI. Designed to be easier to use than just plain text format that LDAP filters usually come in. Used in many places: find dialog, filter menu for console, queries (in the future) and select dialog (inside find dialog).
