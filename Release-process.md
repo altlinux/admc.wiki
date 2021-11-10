@@ -2,10 +2,10 @@ This is an instruction on how to release ADMC on ALT Linux. This process is most
 
 # Create the release branch
 1. Let's say that version `x.y.0` is ready for release.
-2. Create a release branch from main branch. Name the branch `release/x-y-0-test`.
-3. Switch back to main branch and bump the version. "Bumping" means changing the version in `.gear/admc.spec` to `x.y+1.0`.
-4. On release branch, turn off the "development" flag in the spec file and commit. Change line `%define _development 1` to `%define _development 0`. This changes how package name is constructed from including latest hash to including latest version. Name the commit for this change `x.y.0`.
-5. Also, add a section for the new version to CHANGELOG.txt. Remember to add changelog sections from patch versions of previous versions. For example, if previous version had a patch that fixed some bug, the changelog for new major version should also indicate that the bug is fixed.
+2. Add a section for the new version to CHANGELOG.txt. Remember to add changelog sections from patch versions of previous versions. For example, if previous version had a patch that fixed some bug, the changelog for new major version should also indicate that the bug is fixed.
+3. Create a release branch from main branch. Name the branch `release/x-y-0-test`.
+4. Switch back to main branch and bump the version. "Bumping" means changing the version in `.gear/admc.spec` to `x.y+1.0`.
+5. On release branch, turn off the "development" flag in the spec file and commit. Change line `%define _development 1` to `%define _development 0`. This changes how package name is constructed from including latest hash to including latest version. Name the commit for this change `x.y.0`.
 
 # Create sisyphus branch
 For the next steps, you will need to have access to git.alt. See altlinux wiki for info on how to get it.
