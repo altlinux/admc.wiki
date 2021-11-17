@@ -16,6 +16,7 @@ For the next steps, you will need to have access to git.alt. See altlinux wiki f
 5. Merge the release branch into sisyphus branch.
 6. Tag head of the sisyphus branch by running `gear-create-tag`.
 7. Push sisyphus branch and the tag back to git.alt.
+8. If you got "is not inherited" error during build in sisyphus, you may have done the above steps incorrectly. Make sure you're merging new changes on top of the currently up-to-date sisyphus branch.
 
 # Test the release yourself
 Depending on the volume of changes or your laziness you may skip some of this.
