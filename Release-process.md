@@ -55,15 +55,26 @@ If during the previous section, testers found a problem, you will have to fix it
 13. Repeat until release passes testing.
 
 # Push release to sisyphus/p10/p9 repositories
-1. Push to sisyphus: `ssh girar build packages/package.git x.y.0-alt1 --commit -b "sisyphus" -m "update"`
-2. Create a dependent task that will push to p10 when sisyphus task is done:
-* `ssh girar task new p10`
-* `ssh girar task add <p10 task id> repo packages/admc.git x.y.0-alt1`
-* `ssh girar task deps <p10 task id> add <sisyphus task id>`
-* `ssh girar task run <p10 task id> --commit -m "update"`
-3. Create a dependent task that will push to p9 when p10 task is done. See previous step.
-4. Wait for testing to complete.
-5. When testing is done, you can rename the release branch to `release/x.y.0-stable`.
+1. Here's the sequence of steps to build for all three repo's using a dependency chain of tasks:
+```
+ssh girar task new sisyphus
+ssh girar task new p10
+ssh girar task new p9
+ssh girar task add <sisyphus task id> repo packages/admc.git x.y.0-alt1
+ssh girar task add <p10 task id> repo packages/admc.git x.y.0-alt1
+ssh girar task add <p9 task id> repo packages/admc.git x.y.0-alt1
+ssh girar task deps <p10 task id> add <sisyphus task id>
+ssh girar task deps <p9 task id> add <p10 task id>
+ssh girar task run <sisyphus task id> --commit -m "update"
+ssh girar task run <p10 task id> --commit -m "update"
+ssh girar task run <p9 task id> --commit -m "update"
+2. Run `ssh girar task ls` to confirm that status is correct. You should see this:
+```
+<p9 task id> POSTPONED #2 p9 admc.git=x.y.z-alt1
+<p10 task id> POSTPONED #2 p10 admc.git=x.y.z-alt1
+<sisyphus task id> BUILDING #1 [locked] sisyphus admc.git=x.y.z-alt1
+```
+3. When testing is done, you can rename the release branch to `release/x.y.0-stable`.
 
 # Create patch releases
 In case testers still miss a problem in preliminary testing and find it later, you will have to make a patch version. You should also make patch versions for fixes that you want to release before next main version.
