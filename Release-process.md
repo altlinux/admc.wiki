@@ -68,6 +68,7 @@ ssh girar task deps <p9 task id> add <p10 task id>
 ssh girar task run <sisyphus task id> --commit -m "update"
 ssh girar task run <p10 task id> --commit -m "update"
 ssh girar task run <p9 task id> --commit -m "update"
+```
 2. Run `ssh girar task ls` to confirm that status is correct. You should see this:
 ```
 <p9 task id> POSTPONED #2 p9 admc.git=x.y.z-alt1
