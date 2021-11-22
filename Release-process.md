@@ -65,9 +65,9 @@ ssh girar task add <p10 task id> repo packages/admc.git x.y.0-alt1
 ssh girar task add <p9 task id> repo packages/admc.git x.y.0-alt1
 ssh girar task deps <p10 task id> add <sisyphus task id>
 ssh girar task deps <p9 task id> add <p10 task id>
-ssh girar task run <sisyphus task id> --commit -m "update"
-ssh girar task run <p10 task id> --commit -m "update"
 ssh girar task run <p9 task id> --commit -m "update"
+ssh girar task run <p10 task id> --commit -m "update"
+ssh girar task run <sisyphus task id> --commit -m "update"
 ```
 2. Run `ssh girar task ls` to confirm that status is correct. You should see this:
 ```
