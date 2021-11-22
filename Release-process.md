@@ -85,3 +85,6 @@ In case testers still miss a problem in preliminary testing and find it later, y
 4. Then branch from `release/x.y.0-stable` into `release/x.y.1-test`.
 5. Cherry pick fix into patch branch.
 6. Continue with regular release procedure.
+
+# Changelog
+Changelog is a bit weird and needs some upkeep. When new release branches are merged into sisyphus branch, changelogs for minor versions will get merged. But that won't happen automatically for the master branch. So, you should periodically update master changelog with changes from minor versions.
