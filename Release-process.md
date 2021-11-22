@@ -14,7 +14,7 @@ For the next steps, you will need to have access to git.alt. See altlinux wiki f
 3. Add git.alt remote locally: `git remote add alt gitery.alt:packages/admc` (replace `gitery.alt` with your hostname for gitery in ssh config). Note that normal "git://" style url won't work.
 4. Pull sisyphus branch from your clone.
 5. Merge the release branch into sisyphus branch.
-6. Tag head of the sisyphus branch by running `gear-create-tag`.
+6. Run `gear-create-tag` to create a tag for the new version.
 7. Push sisyphus branch and the tag back to git.alt.
 8. If you got "is not inherited" error during build in sisyphus, you may have done the above steps incorrectly. Make sure you're merging new changes on top of the currently up-to-date sisyphus branch.
 
@@ -78,7 +78,7 @@ ssh girar task run <sisyphus task id> --commit -m "update"
 3. When testing is done, you can rename the release branch to `release/x.y.0-stable`.
 
 # Create patch releases
-In case testers still miss a problem in preliminary testing and find it later, you will have to make a patch version. You should also make patch versions for fixes that you want to release before next main version.
+Sometimes you need to make a patch to a released version to fix an important bug. In this case you should increment the minor (x.y.Z) version.
 1. Process is mostly similar to making a regular release.
 2. Except that you branch from the previous release instead of from main branch.
 3. For example, let's say a fix is contained in 1 commit. You put that commit into main branch.
@@ -87,4 +87,4 @@ In case testers still miss a problem in preliminary testing and find it later, y
 6. Continue with regular release procedure.
 
 # Changelog
-Changelog is a bit weird and needs some upkeep. When new release branches are merged into sisyphus branch, changelogs for minor versions will get merged. But that won't happen automatically for the master branch. So, you should periodically update master changelog with changes from minor versions.
+Changelog is a bit weird and needs some upkeep. Changelog in release branches will contain changes from minor versions because they get merged in when release branches are merged into sisyphus branch. Changelog on upstream needs to be manually updated with changelogs from minor versions. Try to do that before releasing the next major version.
