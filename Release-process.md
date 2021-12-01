@@ -2,10 +2,9 @@ This is an instruction on how to release ADMC on ALT Linux. This process is most
 
 # Create the release branch
 1. Let's say that version `x.y.0` is ready for release.
-2. Add a section for the new version to CHANGELOG.txt. Remember to add changelog sections from patch versions of previous versions. For example, if previous version had a patch that fixed some bug, the changelog for new major version should also indicate that the bug is fixed.
+2. Add a section for `x.y.0` to CHANGELOG.txt.
 3. Create a release branch from main branch. Name the branch `release/x-y-0-test`.
-4. Switch back to main branch and bump the version. "Bumping" means changing the version in `.gear/admc.spec` to `x.y+1.0`.
-5. On release branch, turn off the "development" flag in the spec file and commit. Change line `%define _development 1` to `%define _development 0`. This changes how package name is constructed from including latest hash to including latest version. Name the commit for this change `release branch`. Don't name it after the version because you might need to add more commits.
+4. Switch back to main branch and bump the version. "Bumping" means changing the version in `CMakeLists.txt` to `x.y+1.0`.
 
 # Create sisyphus branch
 For the next steps, you will need to have access to git.alt. See altlinux wiki for info on how to get it.
@@ -14,9 +13,15 @@ For the next steps, you will need to have access to git.alt. See altlinux wiki f
 3. Add git.alt remote locally: `git remote add alt gitery.alt:packages/admc` (replace `gitery.alt` with your hostname for gitery in ssh config). Note that normal "git://" style url won't work.
 4. Pull sisyphus branch from your clone.
 5. Merge the release branch into sisyphus branch.
-6. Run `gear-create-tag` to create a tag for the new version.
-7. Push sisyphus branch and the tag back to git.alt.
-8. If you got "is not inherited" error during build in sisyphus, you may have done the above steps incorrectly. Make sure you're merging new changes on top of the currently up-to-date sisyphus branch.
+6. During merge, remove special development %changelog entry from the spec file and set `Version:` to the one in sisyphus.
+7. Also make sure that sections for previous minor versions are preserved in CHANGELOG.txt.
+8. Bump version in spec file.
+9. Run `add_changelog .gear/admc.spec`
+10. Write a changelog entry in spec file. Usually just writing the version is enough. Write more if it's important for packaging purposes.
+11. Run `gear-commit .gear/admc.spec`
+12. Run `gear-create-tag` to create a tag for the new version.
+13. Push sisyphus branch and the tag back to git.alt.
+14. If you got "is not inherited" error during build in sisyphus, you may have done the above steps incorrectly. Make sure you're merging new changes on top of the currently up-to-date sisyphus branch.
 
 # Test the release yourself
 Depending on the volume of changes or your laziness you may skip some of this.
@@ -41,9 +46,9 @@ This step is optional but highly recommended. Normally, releases get sent to tes
 If during the previous section, testers found a problem, you will have to fix it and send the release for testing again.
 1. Fix the problem.
 2. Commit fix to main branch.
-3. Cherry pick fix from main branch to release branch. If cherry picking is not possible because the main branch is too different from release branch, you may create separate fixes in main and release branches and deal with conflicts during merges later.
-4. Update CHANGELOG.txt, if needed.
-5. Delete tag you have previously created from local and remote sisyphus branches.
+3. Delete tag you have previously created from local and remote sisyphus branches.
+4. Cherry pick fix from main branch to release branch. If cherry picking is not possible because the main branch is too different from release branch, you may create separate fixes in main and release branches and deal with conflicts during merges later.
+5. Update CHANGELOG.txt, if needed.
 6. Repeat steps in "Create sisyphus branch" section, but use `--force` option when pushing.
 7. Instead of creating a new task, you need to modify current one
 8. Get info about current task: `ssh girar task show <task-id>`.
