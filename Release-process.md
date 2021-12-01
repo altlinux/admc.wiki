@@ -4,7 +4,7 @@ This is an instruction on how to release ADMC on ALT Linux. This process is most
 1. Let's say that version `x.y.0` is ready for release.
 2. Add a section for `x.y.0` to CHANGELOG.txt.
 3. Create a release branch from main branch. Name the branch `release/x-y-0-test`.
-4. Switch back to main branch and bump the version. "Bumping" means changing the version in `CMakeLists.txt` to `x.y+1.0`.
+4. Switch back to main branch and bump the minor version in `CMakeLists.txt` and spec file.
 
 # Create sisyphus branch
 For the next steps, you will need to have access to git.alt. See altlinux wiki for info on how to get it.
@@ -13,7 +13,7 @@ For the next steps, you will need to have access to git.alt. See altlinux wiki f
 3. Add git.alt remote locally: `git remote add alt gitery.alt:packages/admc` (replace `gitery.alt` with your hostname for gitery in ssh config). Note that normal "git://" style url won't work.
 4. Pull sisyphus branch from your clone.
 5. Merge the release branch into sisyphus branch.
-6. During merge, remove special development %changelog entry from the spec file and set `Version:` to the one in sisyphus.
+6. During merge, remove special development %changelog entry from the spec file and set `Version:` to the one in sisyphus. Also, make sure to not bump the version in spec file yet, that should be done later in a tagged commit.
 7. Also make sure that sections for previous minor versions are preserved in CHANGELOG.txt.
 8. Bump version in spec file.
 9. Run `add_changelog .gear/admc.spec`
