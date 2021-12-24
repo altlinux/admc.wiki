@@ -17,7 +17,7 @@ For the next steps, you will need to have access to git.alt. See altlinux wiki f
 7. Also make sure that sections for previous minor versions are preserved in CHANGELOG.txt.
 8. Bump version in spec file.
 9. Run `add_changelog .gear/admc.spec`
-10. Write a changelog entry in spec file. Usually just writing the version is enough. Write more if it's important for packaging purposes.
+10. Write a changelog entry in spec file. Follow this format: `- x.y.z (See CHANGELOG.txt for details)`.
 11. Run `gear-commit .gear/admc.spec`
 12. Run `gear-create-tag` to create a tag for the new version.
 13. Push sisyphus branch and the tag back to git.alt.
