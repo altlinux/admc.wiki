@@ -18,13 +18,12 @@ For the next steps, you will need to have access to git.alt. See altlinux wiki f
     * changelog in spec file should contain all of the changelog entries from sisyphus
     * CHANGELOG.txt should contain changelog entry for the new version AND any entries for patches that aren't present in master but are in sisyphus (in correct order)
     * See merge commit for previous release->sisyphus merge for an example (but note that release procedures change so older merges may be outdated)
-7. Bump version in spec file.
-8. Run `add_changelog .gear/admc.spec`
-9. Write a changelog entry in spec file. Follow this format: `- x.y.z (See CHANGELOG.txt for details)`.
-10. Run `gear-commit .gear/admc.spec`
-11. Run `gear-create-tag` to create a tag for the new version.
-12. Push sisyphus branch and the tag back to git.alt.
-13. If you got "is not inherited" error during build in sisyphus, you may have done the above steps incorrectly. Make sure you're merging new changes on top of the currently up-to-date sisyphus branch.
+7. Run `add_changelog .gear/admc.spec`
+8. Write a changelog entry in spec file. Follow this format: `- x.y.z (See CHANGELOG.txt for details)`.
+9. Run `gear-commit .gear/admc.spec`
+10. Run `gear-create-tag` to create a tag for the new version.
+11. Push sisyphus branch and the tag back to git.alt.
+12. If you got "is not inherited" error during build in sisyphus, you may have done the above steps incorrectly. Make sure you're merging new changes on top of the currently up-to-date sisyphus branch.
 
 # Test the release yourself
 Depending on the volume of changes or your laziness you may skip some of this.
