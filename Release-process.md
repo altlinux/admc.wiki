@@ -2,9 +2,8 @@ This is an instruction on how to release ADMC on ALT Linux. This process is most
 
 # Create the release branch
 1. Let's say that version `x.y.0` is ready for release.
-2. Add a section for `x.y.0` to CHANGELOG.txt.
-3. Create a release branch from main branch. Name the branch `release/x-y-0-test`.
-4. Switch back to main branch and bump the minor version in `CMakeLists.txt` and spec file.
+2. Create a release branch from main branch. Name the branch `release/x-y-0-test`.
+3. Switch back to main branch and bump the minor version in spec file.
 
 # Create sisyphus branch
 For the next steps, you will need to have access to git.alt. See altlinux wiki for info on how to get it.
@@ -13,15 +12,19 @@ For the next steps, you will need to have access to git.alt. See altlinux wiki f
 3. Add git.alt remote locally: `git remote add alt gitery.alt:packages/admc` (replace `gitery.alt` with your hostname for gitery in ssh config). Note that normal "git://" style url won't work.
 4. Pull sisyphus branch from your clone.
 5. Merge the release branch into sisyphus branch.
-6. During merge, remove special development %changelog entry from the spec file and set `Version:` to the one in sisyphus. Also, make sure to not bump the version in spec file yet, that should be done later in a tagged commit.
-7. Also make sure that sections for previous minor versions are preserved in CHANGELOG.txt.
-8. Bump version in spec file.
-9. Run `add_changelog .gear/admc.spec`
-10. Write a changelog entry in spec file. Follow this format: `- x.y.z (See CHANGELOG.txt for details)`.
-11. Run `gear-commit .gear/admc.spec`
-12. Run `gear-create-tag` to create a tag for the new version.
-13. Push sisyphus branch and the tag back to git.alt.
-14. If you got "is not inherited" error during build in sisyphus, you may have done the above steps incorrectly. Make sure you're merging new changes on top of the currently up-to-date sisyphus branch.
+6. Final diff of the merge should be like this:
+    * spec file should contain updated version from master
+    * changelog in spec file should not contain the auto-generated entry (and comment) from master
+    * changelog in spec file should contain all of the changelog entries from sisyphus
+    * CHANGELOG.txt should contain changelog entry for the new version AND any entries for patches that aren't present in master but are in sisyphus (in correct order)
+    * See merge commit for previous release->sisyphus merge for an example (but note that release procedures change so older merges may be outdated)
+7. Bump version in spec file.
+8. Run `add_changelog .gear/admc.spec`
+9. Write a changelog entry in spec file. Follow this format: `- x.y.z (See CHANGELOG.txt for details)`.
+10. Run `gear-commit .gear/admc.spec`
+11. Run `gear-create-tag` to create a tag for the new version.
+12. Push sisyphus branch and the tag back to git.alt.
+13. If you got "is not inherited" error during build in sisyphus, you may have done the above steps incorrectly. Make sure you're merging new changes on top of the currently up-to-date sisyphus branch.
 
 # Test the release yourself
 Depending on the volume of changes or your laziness you may skip some of this.
