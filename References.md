@@ -35,6 +35,8 @@ Note that the latest Qt version is 5.15 and that might come up in web searches o
 * C++ unit testing with Qt Test http://blog.davidecoppola.com/2017/11/cpp-unit-testing-with-qt-test-introduction/
 * How to implement help for a Qt application using QHelpEngine https://www.walletfox.com/course/qhelpengineexample.php
 * Using a Qt Help file in an installed app (only thing I've found online that explains this) https://stackoverflow.com/questions/32748558/using-a-qt-help-file-in-an-installed-app
+* Setting the Application icon https://doc.qt.io/archives/qt-5.11/appicon.html
+* Where to put application icons on Linux https://martin.hoppenheit.info/blog/2016/where-to-put-application-icons-on-linux/
 
 # GUI design
 * Win32 UX Guidelines https://docs.microsoft.com/en-us/windows/win32/uxguide/guidelines
@@ -42,8 +44,6 @@ Note that the latest Qt version is 5.15 and that might come up in web searches o
 * Interface Hall of Shame http://hallofshame.gp.co.at/shame.htm
 * Context Menu Interaction Design https://medium.com/@hagan.rivers/context-menu-ux-design-75e3093eb127
 * UI Design for Rule Builders (relevant to filter widget) https://medium.com/@hagan.rivers/ui-design-for-rule-builders-e3f218461954
-* Setting the Application icon https://doc.qt.io/archives/qt-5.11/appicon.html
-* Where to put application icons on Linux https://martin.hoppenheit.info/blog/2016/where-to-put-application-icons-on-linux/
 
 # Unit Testing
 * Unit Tests HOWTO KDE Guidelines https://community.kde.org/Guidelines_and_HOWTOs/UnitTests
