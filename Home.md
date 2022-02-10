@@ -7,4 +7,5 @@ Welcome to the ADMC wiki!
 * [Writing tests](https://github.com/altlinux/admc/wiki/Writing-tests)
 * [Translating](https://github.com/altlinux/admc/wiki/Translating)
 * [External bug trackers](https://github.com/altlinux/admc/wiki/External-bug-trackers)
+* [Feature flags] (https://github.com/altlinux/admc/wiki/Feature-flags)
 * [References](https://github.com/altlinux/admc/wiki/References)
