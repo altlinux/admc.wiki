@@ -28,7 +28,7 @@ For the next steps, you will need to have access to git.alt. See altlinux wiki f
 # Test the release yourself
 Depending on the volume of changes or your laziness you may skip some of this.
 1. Build a test task: `ssh girar build packages/admc.git x.y.0-alt1 --test-only -b p10 -m "update"`. Build another test task for p9 if you're using p9.
-3. Install test-only task locally: `sudo apt-repo add <task-id> && sudo apt-repo update && sudo apt-get admc`.
+3. Install test-only task locally: `sudo apt-repo add <task-id> && sudo apt-repo update && sudo apt-get install admc`. (If you get an error about package lists, then check the log for the task and make sure that it complete successfully).
 4. Run admc package and make sure it at least starts up.
 5. Install tests `sudo apt-get install admc-test` and run all the tests.
 6. You can also run these tests on vm's with different architectures.
