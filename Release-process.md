@@ -37,10 +37,10 @@ Depending on the volume of changes or your laziness you may skip some of this.
 This step is optional but highly recommended. Normally, releases get sent to testers automatically when they are pushed to sisyphus/p10/p9. The problem with that is that testing happens only on the p10/p9 step, so an untested release will be pushed to sisyphus. Then, if testers find any problems during p10/p9 testing, you'll have to make a new patch version just to pass testing. If you perform the steps below, the release will be tested before pushing to sisyphus.
 1. Create a task on redmine manually for the test-only task you just made.
 2. Open the task in the "p10 repository" section.
-3. Name it `task-id p10/your-username admc.git=x.y.0-alt1 try 1`.
+3. Name it `task-id p10/your-username admc.git=x.y.0-alt1 #1`.
 4. Set type to "Testing".
 5. Assign task to "QA common user".
-6. Add a webery link to the task in the description: http://webery.altlinux.org/task/task-id.
+6. Add a webery link to the task in the description: http://webery.altlinux.org/task/task-id and also mention the subtask number.
 7. Add any other relevant info about changes to description.
 8. Wait for task to get tested.
 
